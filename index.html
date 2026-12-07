@@ -3,155 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RYLOS Canvas AI 2.0</title>
+<title>RYLOS Canvas AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d1b;color:#f5f6ff;font-family:Arial,sans-serif}
-main{max-width:700px;margin:auto;padding:16px}
-header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
-.logo{background:linear-gradient(135deg,#a47aff,#536dff);padding:12px 16px;border-radius:13px;font-size:23px;font-weight:bold}
-h1{font-size:22px;margin:0}
-.muted{color:#aab1cf;font-size:13px}
-.card{background:#141a30;border:1px solid #303957;border-radius:16px;padding:17px;margin-bottom:15px}
-label{display:block;font-weight:bold;margin:13px 0 7px}
-textarea,select{width:100%;background:#090f22;color:white;border:1px solid #374362;border-radius:10px;padding:12px;font:inherit}
-textarea{min-height:115px;resize:vertical}
-button{border:0;border-radius:10px;padding:12px 15px;background:#9275ff;color:white;font-weight:bold;cursor:pointer}
-.secondary{background:#303957}
-.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-#prepared,#response{white-space:pre-wrap;overflow-wrap:anywhere;background:#090f22;border:1px solid #303957;border-radius:10px;padding:13px;min-height:65px;line-height:1.5}
-#status{font-size:13px;color:#b9c3e5;margin-top:12px}
-button:focus,textarea:focus,select:focus{outline:2px solid #a58aff}
+body{margin:0;background:#090d18;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #273149;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#8c7bff}
+main{max-width:850px;margin:28px auto;padding:0 16px}
+h1{font-size:27px;margin-bottom:8px}
+.sub{color:#aab3c8;font-size:14px;line-height:1.5}
+.panel{background:#121a2b;border:1px solid #293550;border-radius:16px;padding:18px;margin-top:20px}
+label{display:block;font-size:13px;color:#c5cce0;margin:12px 0 8px}
+textarea,input{width:100%;background:#080e1c;border:1px solid #34415e;border-radius:10px;color:white;padding:14px;font:15px Arial;outline:none}
+textarea{min-height:125px;resize:vertical}
+button{border:0;border-radius:10px;padding:13px 16px;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+.primary{background:#8876ff;color:white}
+.secondary{background:#26334e;color:white}
+.result{white-space:pre-wrap;line-height:1.65;font-size:15px}
+.muted{color:#9da9c1;font-size:12px;line-height:1.5}
+.tag{display:inline-block;background:#252044;color:#b9adff;padding:6px 9px;border-radius:20px;font-size:11px}
+footer{text-align:center;color:#78849c;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-<main>
 <header>
-<div class="logo">R</div>
-<div>
-<h1>RYLOS Canvas AI 2.0</h1>
-<div class="muted">Your Canvas study companion</div>
-</div>
+ <div class="logo">RYLOS <span>AI</span></div>
+ <span class="tag">STUDY ASSISTANT 3.0</span>
 </header>
 
-<section class="card">
-<h2>Ask RYLOS</h2>
-<p class="muted">Prepare a question for Gemini while keeping Canvas open beside RYLOS.</p>
+<main>
+ <h1>Your schoolwork assistant.</h1>
+ <div class="sub">Enter a question. RYLOS can solve basic math and linear equations directly, or prepare other questions for Gemini.</div>
 
-<label for="mode">Choose assistance</label>
-<select id="mode">
-<option value="Answer">Answer my question</option>
-<option value="Explain">Explain step by step</option>
-<option value="Math">Solve a math problem</option>
-<option value="Essay">Help draft an essay</option>
-<option value="Summary">Summarize material</option>
-<option value="Check">Review my answer</option>
-<option value="Practice">Create practice questions</option>
-</select>
+ <section class="panel">
+  <label for="question">ENTER YOUR QUESTION</label>
+  <textarea id="question" placeholder="Example: Solve 3x + 5 = 20"></textarea>
+  <button class="primary" id="solve">Solve with RYLOS</button>
+  <button class="secondary" id="prepare">Prepare for Gemini</button>
+  <div class="muted">Direct solving supports arithmetic and basic one-variable linear equations. Other subjects use Gemini.</div>
+ </section>
 
-<label for="question">Canvas question</label>
-<textarea id="question" placeholder="Paste your assignment question here..."></textarea>
+ <section class="panel">
+  <div class="tag">RYLOS ANSWER</div>
+  <div id="answer" class="result" style="margin-top:14px">Your solution will appear here.</div>
+ </section>
 
-<label for="notes">Extra notes or your attempt (optional)</label>
-<textarea id="notes" style="min-height:75px" placeholder="Add your notes here..."></textarea>
-
-<div class="row">
-<button id="prepare">PREPARE FOR GEMINI</button>
-<button id="clear" class="secondary">CLEAR</button>
-</div>
-<div id="status">Ready.</div>
-</section>
-
-<section class="card">
-<h2>Prepared question</h2>
-<div id="prepared">Your prepared question will appear here.</div>
-<div class="row">
-<button id="copy">COPY QUESTION</button>
-<button id="open" class="secondary">OPEN GEMINI</button>
-</div>
-</section>
-
-<section class="card">
-<h2>Gemini response</h2>
-<p class="muted">Copy Gemini's response and paste it here to keep your work organized.</p>
-<textarea id="response" placeholder="Paste Gemini's response here..."></textarea>
-<div class="row">
-<button id="copyResponse">COPY RESPONSE</button>
-</div>
-</section>
-
-<p class="muted">RYLOS does not access locked Canvas content, bypass school restrictions, or submit assignments. Gemini access is subject to your school's policies.</p>
+ <section class="panel">
+  <label for="prompt">GEMINI QUESTION PROMPT</label>
+  <textarea id="prompt" placeholder="Your prepared question will appear here..." style="min-height:100px"></textarea>
+  <button class="secondary" id="copyPrompt">Copy prompt</button>
+  <button class="primary" id="openGemini">Open Gemini</button>
+  <label for="geminiAnswer">PASTE GEMINI'S ANSWER HERE</label>
+  <textarea id="geminiAnswer" placeholder="Paste the answer Gemini gives you..."></textarea>
+  <button class="secondary" id="showAnswer">Show answer in RYLOS</button>
+ </section>
 </main>
+<footer>RYLOS AI · Independent study assistant</footer>
 
 <script>
 const $ = id => document.getElementById(id);
-let preparedText = "";
+const clean = s => s.replace(/[×]/g,"*").replace(/[÷]/g,"/").replace(/[−–]/g,"-").replace(/\s+/g,"");
 
-$("prepare").addEventListener("click", () => {
- const question = $("question").value.trim();
- if (!question) {
-   $("status").textContent = "Enter a question first.";
-   return;
+function tokenize(s){
+ const tokens = s.match(/(?:\d+(?:\.\d*)?|\.\d+)|[a-zA-Z]|[()+\-*/^]/g);
+ if(!tokens || tokens.join("") !== s) throw Error("Use numbers, x, parentheses, and + − × ÷ ^.");
+ const out=[];
+ for(let i=0;i<tokens.length;i++){
+  const t=tokens[i], prev=out[out.length-1];
+  if(prev && (prev===")" || /^[a-zA-Z]$/.test(prev) || /^\d/.test(prev) || prev.startsWith(".")) &&
+     (t==="(" || /^[a-zA-Z]$/.test(t) || /^\d/.test(t) || t.startsWith("."))) out.push("*");
+  out.push(t);
  }
+ return out;
+}
 
- const mode = $("mode").value;
- const notes = $("notes").value.trim();
-
- preparedText =
- "You are helping me understand my coursework.\n" +
- "Please: " + mode + " the following question clearly.\n\n" +
- "QUESTION:\n" + question +
- "\n\nMY NOTES:\n" + (notes || "None provided") +
- "\n\nExplain your reasoning and identify any uncertainty.";
-
- $("prepared").textContent = preparedText;
- $("status").textContent = "Your Gemini question is ready.";
-});
-
-$("copy").addEventListener("click", async () => {
- if (!preparedText) {
-   $("status").textContent = "Prepare a question first.";
-   return;
+function parse(s){
+ const t=tokenize(s);let p=0;
+ function expr(){let v=term();while(t[p]==="+"||t[p]==="-"){let op=t[p++],w=term();v=[v[0]+(op==="+"?w[0]:-w[0]),v[1]+(op==="+"?w[1]:-w[1])]}return v}
+ function term(){let v=power();while(t[p]==="*"||t[p]==="/"){let op=t[p++],w=power();
+  if(op==="*"){if(v[0]&&w[0])throw Error("This solver supports linear equations, not products of two x expressions.");v=[v[0]*w[1]+w[0]*v[1],v[1]*w[1]]}
+  else{if(w[0]!==0||w[1]===0)throw Error("Division by zero or a variable denominator.");v=[v[0]/w[1],v[1]/w[1]]}
+ }return v}
+ function power(){let v=atom();if(t[p]==="^"){p++;let w=atom();if(v[0]!==0||w[0]!==0)throw Error("Powers with variables aren't supported in this solver.");v=[0,Math.pow(v[1],w[1])]}return v}
+ function atom(){let z=t[p++];if(z==="+" )return atom();if(z==="-"){let v=atom();return [-v[0],-v[1]]}
+  if(z==="("){let v=expr();if(t[p++]!==")")throw Error("Missing closing parenthesis.");return v}
+  if(z==="x"||z==="X")return [1,0];
+  if(z!==undefined&&!isNaN(Number(z)))return [0,Number(z)];
+  throw Error("Check the expression and try again.");
  }
- try {
-   await navigator.clipboard.writeText(preparedText);
-   $("status").textContent = "Question copied. Open Gemini and paste it.";
- } catch {
-   $("status").textContent = "Select and copy the prepared question manually.";
- }
-});
+ const v=expr();if(p!==t.length)throw Error("Check the expression near: "+t.slice(p).join(""));return v;
+}
 
-$("open").addEventListener("click", () => {
- if (!preparedText) {
-   $("status").textContent = "Prepare a question first.";
-   return;
- }
- window.open("https://gemini.google.com/app", "_blank");
- $("status").textContent = "Gemini opened. Paste your prepared question there.";
-});
-
-$("copyResponse").addEventListener("click", async () => {
- const value = $("response").value.trim();
- if (!value) {
-   $("status").textContent = "There is no response to copy.";
-   return;
- }
- try {
-   await navigator.clipboard.writeText(value);
-   $("status").textContent = "Response copied.";
- } catch {
-   $("status").textContent = "Select and copy the response manually.";
- }
-});
-
-$("clear").addEventListener("click", () => {
- $("question").value = "";
- $("notes").value = "";
- $("prepared").textContent = "Your prepared question will appear here.";
- $("response").value = "";
- preparedText = "";
- $("status").textContent = "Ready.";
-});
+function solve(){
+ const raw=$("question").value.trim();
+ if(!raw){$("answer").textContent="Enter a question first.";return}
+ try{
+  const q=clean(raw);
+  if(q.includes("=")){
+   if((q.match(/=/g)||[]).length!==1)throw Error("Enter one equation with one equals sign.");
+   const [left,right]=q.split("=");
+   const L=parse(left),R=parse(right);
+   const a=L[0]-R[0],b=R[1]-L[1];
+   if(Math.abs(a)<1e-12){
+    $("answer").textContent=Math.abs(b)<1e-12?"Both sides are equal. The equation has infinitely many solutions.":"The equation has no solution.";
+    return;
+   }
+   const x=b/a;
+   $("answer").textContent=
+    "STEP 1: Start with the equation\n"+raw+
+    "\n\nSTEP 2: Move the x terms to one side and constants to the other.\n"+
+    neat(a)+"x = "+neat(b)+
+    "\n\nSTEP 3: Divide both sides by "+neat(a)+
+    "\n\nANSWER\nx = "+neat(x);
+  }else{
+   const v=parse(q);
+   if(v[0]!==0)throw Error("For an equation, include an equals sign. Example: 2x+3=9");
+   $("answer").textContent="EXPRESSION\n"+raw+"\n\nCALCULATION\n"+raw.replace(/\*/g," × ").replace(/\//g," ÷ ")+"\n\nANSWER\n"+neat(v[1]);
+  }
+ }catch(e){$("answer").textContent="I couldn't solve that yet.\n\n"+e.message+"\n\nTry an arithmetic expression or a linear equation such as 2x + 3 = 9."}
+}
+function neat(n){return Number(n.toFixed(8)).toString()}
+$("solve").onclick=solve;
+$("prepare").onclick=()=>{
+ const q=$("question").value.trim();
+ if(!q){$("answer").textContent="Enter a question first.";return}
+ $("prompt").value="Help me understand and answer this school question. Show the steps and explain the reasoning clearly. If it is an assignment, help me learn how to solve it.\n\nQuestion:\n"+q;
+ $("answer").textContent="Your question is ready. Copy the prompt, open Gemini, and paste it there.";
+};
+$("copyPrompt").onclick=async()=>{
+ if(!$("prompt").value){$("answer").textContent="Prepare a question first.";return}
+ try{await navigator.clipboard.writeText($("prompt").value);$("answer").textContent="Prompt copied. Open Gemini and paste it."}
+ catch(e){$("prompt").select();$("answer").textContent="Select and copy the prompt above."}
+};
+$("openGemini").onclick=()=>window.open("https://gemini.google.com/","_blank");
+$("showAnswer").onclick=()=>{
+ const a=$("geminiAnswer").value.trim();
+ $("answer").textContent=a||"Paste Gemini's response first.";
+};
 </script>
 </body>
 </html>
