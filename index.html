@@ -1,29 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RYLOS Canvas AI</title>
-<script src="https://js.puter.com/v2/"></script>
+<title>RYLOS Canvas AI 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b17;color:#f5f5ff;font-family:Arial,sans-serif}
-main{max-width:850px;margin:35px auto;padding:18px}
-header{display:flex;align-items:center;gap:13px;margin-bottom:25px}
-.logo{background:linear-gradient(135deg,#a47aff,#536dff);padding:14px;border-radius:14px;font-size:25px;font-weight:bold}
-h1{margin:0;font-size:25px}
-.sub{color:#a8acc5;font-size:13px;margin-top:4px}
-.card{background:#14182b;border:1px solid #303653;border-radius:18px;padding:22px;margin:16px 0}
-label{display:block;margin:15px 0 7px;font-weight:bold}
-textarea,select{width:100%;background:#090e20;border:1px solid #39415f;color:white;border-radius:11px;padding:13px;font:inherit}
-textarea{min-height:150px;resize:vertical}
-button{border:0;border-radius:11px;padding:13px 20px;background:#9274ff;color:white;font-weight:bold;font-size:15px;cursor:pointer}
-button:disabled{opacity:.5}
-.secondary{background:#303653}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-#answer{white-space:pre-wrap;overflow-wrap:anywhere;background:#090e20;border:1px solid #303653;padding:17px;border-radius:12px;min-height:100px;line-height:1.6}
-#status{color:#b9bddd;font-size:13px;margin-top:12px}
-.note{color:#a8acc5;font-size:12px;line-height:1.5}
+body{margin:0;background:#090d1b;color:#f5f6ff;font-family:Arial,sans-serif}
+main{max-width:700px;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
+.logo{background:linear-gradient(135deg,#a47aff,#536dff);padding:12px 16px;border-radius:13px;font-size:23px;font-weight:bold}
+h1{font-size:22px;margin:0}
+.muted{color:#aab1cf;font-size:13px}
+.card{background:#141a30;border:1px solid #303957;border-radius:16px;padding:17px;margin-bottom:15px}
+label{display:block;font-weight:bold;margin:13px 0 7px}
+textarea,select{width:100%;background:#090f22;color:white;border:1px solid #374362;border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:115px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 15px;background:#9275ff;color:white;font-weight:bold;cursor:pointer}
+.secondary{background:#303957}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+#prepared,#response{white-space:pre-wrap;overflow-wrap:anywhere;background:#090f22;border:1px solid #303957;border-radius:10px;padding:13px;min-height:65px;line-height:1.5}
+#status{font-size:13px;color:#b9c3e5;margin-top:12px}
+button:focus,textarea:focus,select:focus{outline:2px solid #a58aff}
 </style>
 </head>
 <body>
@@ -31,142 +30,128 @@ button:disabled{opacity:.5}
 <header>
 <div class="logo">R</div>
 <div>
-<h1>RYLOS Canvas AI</h1>
-<div class="sub">Your AI coursework assistant</div>
+<h1>RYLOS Canvas AI 2.0</h1>
+<div class="muted">Your Canvas study companion</div>
 </div>
 </header>
 
 <section class="card">
-<h2>Ask RYLOS anything</h2>
+<h2>Ask RYLOS</h2>
+<p class="muted">Prepare a question for Gemini while keeping Canvas open beside RYLOS.</p>
+
 <label for="mode">Choose assistance</label>
 <select id="mode">
-<option value="answer">Answer my question</option>
-<option value="explain">Explain step by step</option>
-<option value="math">Solve a math problem</option>
-<option value="essay">Draft an essay response</option>
-<option value="summary">Summarize the material</option>
-<option value="check">Check my answer</option>
-<option value="quiz">Create practice questions</option>
+<option value="Answer">Answer my question</option>
+<option value="Explain">Explain step by step</option>
+<option value="Math">Solve a math problem</option>
+<option value="Essay">Help draft an essay</option>
+<option value="Summary">Summarize material</option>
+<option value="Check">Review my answer</option>
+<option value="Practice">Create practice questions</option>
 </select>
 
-<label for="question">Canvas question or assignment</label>
-<textarea id="question" placeholder="Paste your question here..."></textarea>
+<label for="question">Canvas question</label>
+<textarea id="question" placeholder="Paste your assignment question here..."></textarea>
 
-<label for="context">Extra information or your attempt (optional)</label>
-<textarea id="context" style="min-height:80px" placeholder="Add class notes or your answer..."></textarea>
+<label for="notes">Extra notes or your attempt (optional)</label>
+<textarea id="notes" style="min-height:75px" placeholder="Add your notes here..."></textarea>
 
 <div class="row">
-<button id="ask">ASK RYLOS AI</button>
+<button id="prepare">PREPARE FOR GEMINI</button>
 <button id="clear" class="secondary">CLEAR</button>
 </div>
-<div id="status">Ready. Enter a question to begin.</div>
+<div id="status">Ready.</div>
 </section>
 
 <section class="card">
-<h2>RYLOS response</h2>
-<div id="answer" aria-live="polite">Your AI response will appear here.</div>
+<h2>Prepared question</h2>
+<div id="prepared">Your prepared question will appear here.</div>
 <div class="row">
-<button id="copy" class="secondary">COPY ANSWER</button>
+<button id="copy">COPY QUESTION</button>
+<button id="open" class="secondary">OPEN GEMINI</button>
 </div>
 </section>
 
-<p class="note">
-RYLOS uses an external AI service. Sign-in or usage charges may apply.
-It does not bypass GoGuardian, access locked Canvas assignments,
-or submit work automatically. Review responses before using them.
-</p>
+<section class="card">
+<h2>Gemini response</h2>
+<p class="muted">Copy Gemini's response and paste it here to keep your work organized.</p>
+<textarea id="response" placeholder="Paste Gemini's response here..."></textarea>
+<div class="row">
+<button id="copyResponse">COPY RESPONSE</button>
+</div>
+</section>
+
+<p class="muted">RYLOS does not access locked Canvas content, bypass school restrictions, or submit assignments. Gemini access is subject to your school's policies.</p>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
+let preparedText = "";
 
-function responseText(result) {
-  const content = result?.message?.content;
-  if (typeof content === "string") return content;
-  if (Array.isArray(content)) {
-    return content.map(x => x.text || "").filter(Boolean).join("\n");
-  }
-  return result?.text || "";
-}
+$("prepare").addEventListener("click", () => {
+ const question = $("question").value.trim();
+ if (!question) {
+   $("status").textContent = "Enter a question first.";
+   return;
+ }
 
-$("ask").addEventListener("click", async () => {
-  const question = $("question").value.trim();
-  if (!question) {
-    $("status").textContent = "Please enter a question first.";
-    return;
-  }
+ const mode = $("mode").value;
+ const notes = $("notes").value.trim();
 
-  if (typeof puter === "undefined" || !puter.ai?.chat) {
-    $("status").textContent = "AI service did not load. Check your internet connection or whether the site is blocked.";
-    return;
-  }
+ preparedText =
+ "You are helping me understand my coursework.\n" +
+ "Please: " + mode + " the following question clearly.\n\n" +
+ "QUESTION:\n" + question +
+ "\n\nMY NOTES:\n" + (notes || "None provided") +
+ "\n\nExplain your reasoning and identify any uncertainty.";
 
-  const button = $("ask");
-  button.disabled = true;
-  button.textContent = "THINKING...";
-  $("status").textContent = "Connecting to RYLOS AI...";
-  $("answer").textContent = "Generating your response...";
-
-  const modes = {
-    answer: "Answer the student's question clearly and accurately.",
-    explain: "Explain the question and solution step by step.",
-    math: "Solve the math problem. Show each calculation and the final answer.",
-    essay: "Draft a well-organized essay response with an introduction, body, and conclusion.",
-    summary: "Summarize the supplied material, preserving its main ideas.",
-    check: "Check the student's answer. Identify correct parts, mistakes, and improvements.",
-    quiz: "Create five practice questions and provide an answer key."
-  };
-
-  const prompt = `
-You are RYLOS, a helpful and accurate educational assistant.
-${modes[$("mode").value]}
-
-QUESTION:
-${question}
-
-STUDENT CONTEXT:
-${$("context").value.trim() || "None provided"}
-
-Give a useful, direct response. Explain uncertainty.
-Do not invent facts or pretend to see the student's Canvas account.
-`;
-
-  try {
-    const result = await puter.ai.chat(prompt);
-    const answer = responseText(result);
-
-    if (!answer.trim()) {
-      throw new Error("The AI returned an empty response. Please try again.");
-    }
-
-    $("answer").textContent = answer;
-    $("status").textContent = "Your response is ready.";
-  } catch (error) {
-    $("answer").textContent =
-      "RYLOS could not complete the request.\n\n" +
-      (error?.message || "Unknown AI error.") +
-      "\n\nCheck your internet connection and Puter sign-in. Your school network may also restrict the AI service.";
-    $("status").textContent = "AI request failed.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "ASK RYLOS AI";
-  }
-});
-
-$("clear").addEventListener("click", () => {
-  $("question").value = "";
-  $("context").value = "";
-  $("answer").textContent = "Your AI response will appear here.";
-  $("status").textContent = "Ready.";
+ $("prepared").textContent = preparedText;
+ $("status").textContent = "Your Gemini question is ready.";
 });
 
 $("copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText($("answer").textContent);
-    $("status").textContent = "Answer copied.";
-  } catch {
-    $("status").textContent = "Copy unavailable. Select the answer and copy it manually.";
-  }
+ if (!preparedText) {
+   $("status").textContent = "Prepare a question first.";
+   return;
+ }
+ try {
+   await navigator.clipboard.writeText(preparedText);
+   $("status").textContent = "Question copied. Open Gemini and paste it.";
+ } catch {
+   $("status").textContent = "Select and copy the prepared question manually.";
+ }
+});
+
+$("open").addEventListener("click", () => {
+ if (!preparedText) {
+   $("status").textContent = "Prepare a question first.";
+   return;
+ }
+ window.open("https://gemini.google.com/app", "_blank");
+ $("status").textContent = "Gemini opened. Paste your prepared question there.";
+});
+
+$("copyResponse").addEventListener("click", async () => {
+ const value = $("response").value.trim();
+ if (!value) {
+   $("status").textContent = "There is no response to copy.";
+   return;
+ }
+ try {
+   await navigator.clipboard.writeText(value);
+   $("status").textContent = "Response copied.";
+ } catch {
+   $("status").textContent = "Select and copy the response manually.";
+ }
+});
+
+$("clear").addEventListener("click", () => {
+ $("question").value = "";
+ $("notes").value = "";
+ $("prepared").textContent = "Your prepared question will appear here.";
+ $("response").value = "";
+ preparedText = "";
+ $("status").textContent = "Ready.";
 });
 </script>
 </body>
