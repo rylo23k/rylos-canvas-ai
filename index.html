@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RYLOS Canvas AI</title>
+<script src="https://js.puter.com/v2/"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b17;color:#f5f5ff;font-family:Arial,sans-serif}
+main{max-width:850px;margin:35px auto;padding:18px}
+header{display:flex;align-items:center;gap:13px;margin-bottom:25px}
+.logo{background:linear-gradient(135deg,#a47aff,#536dff);padding:14px;border-radius:14px;font-size:25px;font-weight:bold}
+h1{margin:0;font-size:25px}
+.sub{color:#a8acc5;font-size:13px;margin-top:4px}
+.card{background:#14182b;border:1px solid #303653;border-radius:18px;padding:22px;margin:16px 0}
+label{display:block;margin:15px 0 7px;font-weight:bold}
+textarea,select{width:100%;background:#090e20;border:1px solid #39415f;color:white;border-radius:11px;padding:13px;font:inherit}
+textarea{min-height:150px;resize:vertical}
+button{border:0;border-radius:11px;padding:13px 20px;background:#9274ff;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#303653}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere;background:#090e20;border:1px solid #303653;padding:17px;border-radius:12px;min-height:100px;line-height:1.6}
+#status{color:#b9bddd;font-size:13px;margin-top:12px}
+.note{color:#a8acc5;font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">R</div>
+<div>
+<h1>RYLOS Canvas AI</h1>
+<div class="sub">Your AI coursework assistant</div>
+</div>
+</header>
+
+<section class="card">
+<h2>Ask RYLOS anything</h2>
+<label for="mode">Choose assistance</label>
+<select id="mode">
+<option value="answer">Answer my question</option>
+<option value="explain">Explain step by step</option>
+<option value="math">Solve a math problem</option>
+<option value="essay">Draft an essay response</option>
+<option value="summary">Summarize the material</option>
+<option value="check">Check my answer</option>
+<option value="quiz">Create practice questions</option>
+</select>
+
+<label for="question">Canvas question or assignment</label>
+<textarea id="question" placeholder="Paste your question here..."></textarea>
+
+<label for="context">Extra information or your attempt (optional)</label>
+<textarea id="context" style="min-height:80px" placeholder="Add class notes or your answer..."></textarea>
+
+<div class="row">
+<button id="ask">ASK RYLOS AI</button>
+<button id="clear" class="secondary">CLEAR</button>
+</div>
+<div id="status">Ready. Enter a question to begin.</div>
+</section>
+
+<section class="card">
+<h2>RYLOS response</h2>
+<div id="answer" aria-live="polite">Your AI response will appear here.</div>
+<div class="row">
+<button id="copy" class="secondary">COPY ANSWER</button>
+</div>
+</section>
+
+<p class="note">
+RYLOS uses an external AI service. Sign-in or usage charges may apply.
+It does not bypass GoGuardian, access locked Canvas assignments,
+or submit work automatically. Review responses before using them.
+</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function responseText(result) {
+  const content = result?.message?.content;
+  if (typeof content === "string") return content;
+  if (Array.isArray(content)) {
+    return content.map(x => x.text || "").filter(Boolean).join("\n");
+  }
+  return result?.text || "";
+}
+
+$("ask").addEventListener("click", async () => {
+  const question = $("question").value.trim();
+  if (!question) {
+    $("status").textContent = "Please enter a question first.";
+    return;
+  }
+
+  if (typeof puter === "undefined" || !puter.ai?.chat) {
+    $("status").textContent = "AI service did not load. Check your internet connection or whether the site is blocked.";
+    return;
+  }
+
+  const button = $("ask");
+  button.disabled = true;
+  button.textContent = "THINKING...";
+  $("status").textContent = "Connecting to RYLOS AI...";
+  $("answer").textContent = "Generating your response...";
+
+  const modes = {
+    answer: "Answer the student's question clearly and accurately.",
+    explain: "Explain the question and solution step by step.",
+    math: "Solve the math problem. Show each calculation and the final answer.",
+    essay: "Draft a well-organized essay response with an introduction, body, and conclusion.",
+    summary: "Summarize the supplied material, preserving its main ideas.",
+    check: "Check the student's answer. Identify correct parts, mistakes, and improvements.",
+    quiz: "Create five practice questions and provide an answer key."
+  };
+
+  const prompt = `
+You are RYLOS, a helpful and accurate educational assistant.
+${modes[$("mode").value]}
+
+QUESTION:
+${question}
+
+STUDENT CONTEXT:
+${$("context").value.trim() || "None provided"}
+
+Give a useful, direct response. Explain uncertainty.
+Do not invent facts or pretend to see the student's Canvas account.
+`;
+
+  try {
+    const result = await puter.ai.chat(prompt);
+    const answer = responseText(result);
+
+    if (!answer.trim()) {
+      throw new Error("The AI returned an empty response. Please try again.");
+    }
+
+    $("answer").textContent = answer;
+    $("status").textContent = "Your response is ready.";
+  } catch (error) {
+    $("answer").textContent =
+      "RYLOS could not complete the request.\n\n" +
+      (error?.message || "Unknown AI error.") +
+      "\n\nCheck your internet connection and Puter sign-in. Your school network may also restrict the AI service.";
+    $("status").textContent = "AI request failed.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "ASK RYLOS AI";
+  }
+});
+
+$("clear").addEventListener("click", () => {
+  $("question").value = "";
+  $("context").value = "";
+  $("answer").textContent = "Your AI response will appear here.";
+  $("status").textContent = "Ready.";
+});
+
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("answer").textContent);
+    $("status").textContent = "Answer copied.";
+  } catch {
+    $("status").textContent = "Copy unavailable. Select the answer and copy it manually.";
+  }
+});
+</script>
+</body>
+</html>
